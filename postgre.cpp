@@ -1,11 +1,13 @@
 #include <iostream>
 #include <string>
-#include <pqxx/pqxx>
+#include <pqxx/pqxx> //postgre library
+
+pqxx::connection conn("host=localhost port=5432 dbname=alphaduplication user=harry");
+pqxx::work tx(conn);
 
 int main() {
     try {
-        pqxx::connection conn("host=localhost port=5432 dbname=alphaduplication user=harry");
-        pqxx::work tx(conn);
+        
 
         // $1 keeps user input out of the SQL text
         std::string username = "harry";
