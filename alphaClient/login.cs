@@ -10,11 +10,16 @@ using System.Windows.Forms;
 
 namespace alphaClient
 {
-    public partial class Form1 : Form
+    public partial class login : DarkForm
     {
-        public Form1()
+        public login()
         {
             InitializeComponent();
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }
