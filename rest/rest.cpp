@@ -138,7 +138,7 @@ public:
 	}
    
 private:
-    const std::string connection_string = "host=localhost port=5433 dbname=alphaduplication user=harry";
+    const std::string connection_string = "host=localhost port=5432 dbname=alphaduplication user=harry";
 
 };
 

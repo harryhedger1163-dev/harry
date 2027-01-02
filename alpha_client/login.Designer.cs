@@ -28,69 +28,86 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.tb_username = new TextBox();
-            this.submit = new Button();
+            tb_username = new TextBox();
+            submit = new Button();
             tb_password = new TextBox();
+            panel1 = new Panel();
+            panel1.SuspendLayout();
             SuspendLayout();
             // 
             // tb_username
             // 
-            this.tb_username.BackColor = Color.FromArgb(42, 45, 52);
-            this.tb_username.BorderStyle = BorderStyle.FixedSingle;
-            this.tb_username.Font = new Font("Segoe UI", 11F);
-            this.tb_username.ForeColor = Color.White;
-            this.tb_username.Location = new Point(109, 247);
-            this.tb_username.Name = "tb_username";
-            this.tb_username.PlaceholderText = "Username";
-            this.tb_username.Size = new Size(262, 37);
-            this.tb_username.TabIndex = 1;
+            tb_username.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            tb_username.BackColor = Color.FromArgb(42, 45, 52);
+            tb_username.BorderStyle = BorderStyle.FixedSingle;
+            tb_username.Font = new Font("Segoe UI", 11F);
+            tb_username.ForeColor = Color.White;
+            tb_username.Location = new Point(101, 194);
+            tb_username.Name = "tb_username";
+            tb_username.PlaceholderText = "Username";
+            tb_username.Size = new Size(267, 37);
+            tb_username.TabIndex = 1;
             // 
             // submit
             // 
-            this.submit.BackColor = Color.FromArgb(37, 99, 235);
-            this.submit.FlatAppearance.BorderSize = 0;
-            this.submit.FlatStyle = FlatStyle.Flat;
-            this.submit.ForeColor = SystemColors.Control;
-            this.submit.Location = new Point(109, 365);
-            this.submit.Name = "submit";
-            this.submit.Size = new Size(129, 47);
-            this.submit.TabIndex = 3;
-            this.submit.Text = "Go";
-            this.submit.UseVisualStyleBackColor = false;
+            submit.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            submit.BackColor = Color.FromArgb(37, 99, 235);
+            submit.FlatAppearance.BorderSize = 0;
+            submit.FlatStyle = FlatStyle.Flat;
+            submit.ForeColor = SystemColors.Control;
+            submit.Location = new Point(101, 306);
+            submit.Name = "submit";
+            submit.Size = new Size(157, 47);
+            submit.TabIndex = 3;
+            submit.Text = "Go";
+            submit.UseVisualStyleBackColor = false;
+            submit.Click += submit_Click;
             // 
             // tb_password
             // 
+            tb_password.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             tb_password.BackColor = Color.FromArgb(42, 45, 52);
             tb_password.BorderStyle = BorderStyle.FixedSingle;
             tb_password.Font = new Font("Segoe UI", 11F);
             tb_password.ForeColor = Color.White;
-            tb_password.Location = new Point(109, 306);
+            tb_password.Location = new Point(101, 250);
             tb_password.Name = "tb_password";
             tb_password.PlaceholderText = "Password";
-            tb_password.Size = new Size(262, 37);
-            tb_password.TabIndex = 4;
+            tb_password.Size = new Size(267, 37);
+            tb_password.TabIndex = 2;
             tb_password.UseSystemPasswordChar = true;
+            // 
+            // panel1
+            // 
+            panel1.BackColor = Color.Transparent;
+            panel1.Controls.Add(tb_username);
+            panel1.Controls.Add(submit);
+            panel1.Controls.Add(tb_password);
+            panel1.Dock = DockStyle.Left;
+            panel1.Location = new Point(4, 36);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(396, 560);
+            panel1.TabIndex = 5;
             // 
             // login
             // 
+            AcceptButton = submit;
             AutoScaleDimensions = new SizeF(11F, 28F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.DimGray;
             BackgroundImage = Properties.Resources.alpha_login;
             BackgroundImageLayout = ImageLayout.Stretch;
-            ClientSize = new Size(1075, 631);
-            Controls.Add(tb_password);
-            Controls.Add(this.submit);
-            Controls.Add(this.tb_username);
+            ClientSize = new Size(1000, 600);
+            Controls.Add(panel1);
             Font = new Font("Segoe UI", 10F);
             Margin = new Padding(3, 4, 3, 4);
+            MaximizeBox = false;
             Name = "login";
             Load += Form1_Load;
-            Controls.SetChildIndex(this.tb_username, 0);
-            Controls.SetChildIndex(this.submit, 0);
-            Controls.SetChildIndex(tb_password, 0);
+            Controls.SetChildIndex(panel1, 0);
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
 
         }
 
@@ -99,6 +116,7 @@
         private System.Windows.Forms.TextBox tb_username;
         private System.Windows.Forms.Button submit;
         private System.Windows.Forms.TextBox tb_password;
+        private Panel panel1;
     }
 }
 
